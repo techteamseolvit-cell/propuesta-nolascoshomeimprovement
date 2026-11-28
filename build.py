@@ -206,8 +206,8 @@ def home():
     sl = "".join(f'<div class="slide" data-cap="{c}">{img(n, c, "", False)}</div>' for n, c in slides)
     words = lambda t, off: "".join(f'<span class="w"><span style="--i:{off + k}">{w}</span></span> ' for k, w in enumerate(t.split()))
     mq = "".join(f'<span>{e(s[1])}</span>' for s in SERVICES) * 2
-    panels = "".join(f'''<div class="panel{" active" if k == 0 else ""}" tabindex="0" role="button" aria-expanded="{str(k == 0).lower()}">{img(s[3], s[1])}<span class="num">0{k + 1}</span><span class="vt">{e(s[1])}</span>
-<div class="body"><h3>{e(s[1])}</h3><p>{e(s[2])}</p><a class="link-arrow" href="services.html#{s[0]}">Learn more {I["arrow"]}</a></div></div>''' for k, s in enumerate(SERVICES))
+    panels = "".join(f'''<a class="scard" href="services.html#{s[0]}" data-reveal data-d="{k % 4}"><div class="scard-img">{img(s[3], s[1])}</div>
+<div class="scard-body"><span class="scard-ic">{I[s[6]]}</span><h3>{e(s[1])}</h3><p>{e(s[2])}</p><span class="link-arrow">Learn more {I["arrow"]}</span></div></a>''' for k, s in enumerate(SERVICES))
     steps = "".join(f'<div class="step"><span class="n">{k + 1}</span><h3>{t}</h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tg)}</ul></div>' for k, (t, d, tg) in enumerate(STEPS))
     latest = [("kitchen-beams-finished", "kitchen", "Open kitchen with beams"), ("blue-porch-house", "painting", "Exterior paint & porch"), ("marble-shower", "bath", "Marble tile shower"),
               ("deck-finished", "exterior", "Finished deck"), ("mudroom-bench", "carpentry", "Custom mudroom bench"), ("window-install-siding", "windows", "Window installation"),
@@ -242,7 +242,7 @@ def home():
 
 <section class="sec bg-navy grid roof on-dark"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>One team · every service</span><h2 class="h-lg" data-reveal>Your Trusted Partner for All <span class="wipe">Home Improvement</span> Needs</h2></div>
 <p class="lead" style="max-width:50ch" data-reveal>From refreshing your home's interior with a new paint color to executing a complete kitchen remodel, our skilled team handles every project with the same commitment to quality, clarity, and craftsmanship. As your single-source solution, we make enhancing your Lynn home seamless, reliable, and rewarding.</p></div>
-<div class="panels" data-reveal="zoom">{panels}</div></div></section>
+<div class="scards">{panels}</div></div></section>
 
 <section class="sec"><div class="wrap why">
 <div><span class="eyebrow" data-reveal>Why Nolasco's</span><h2 class="h-lg" data-reveal>Need Carpentry or <span class="wipe">Remodeling</span> Help?</h2>
