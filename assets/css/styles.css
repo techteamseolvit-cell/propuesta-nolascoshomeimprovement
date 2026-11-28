@@ -530,3 +530,15 @@ a.info-card:hover small{color:var(--sky)}
 .scard p{color:var(--muted);font-size:.95rem;flex:1}
 @media (max-width:1080px){.scards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.scards{grid-template-columns:1fr}}
+
+/* ---------- Light footer (transparent logo needs a light background) ---------- */
+.footer{background:#eef2f8;color:var(--ink)}
+.footer .dots{opacity:.5}
+.footer h4{color:var(--navy)}
+.footer p,.footer li{color:#44506a}
+.footer a:hover{color:var(--orange)}
+.footer .brand{background:none;box-shadow:none;padding:0;border-radius:0;transform:none}
+.footer .brand img{height:96px}
+.social a{background:var(--navy);color:#fff}
+.f-bottom{border-top:1px solid rgba(5,29,62,.14);color:#5a6578}
+.ribbon{background:rgba(245,91,31,.14);color:var(--orange-d)}
