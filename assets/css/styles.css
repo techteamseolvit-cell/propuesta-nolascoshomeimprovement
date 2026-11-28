@@ -494,3 +494,24 @@ a.info-card:hover small{color:var(--sky)}
   .js [data-reveal]{opacity:1;transform:none}
   .hero h1 .w>span{transform:none}.hero .lead,.hero .btn-row,.hero-badges{opacity:1}
 }
+
+/* ---------- Vans CTA (brand vehicles shown prominently) ---------- */
+.cta-vans{text-align:left;padding:clamp(70px,9vw,120px) 0}
+.cta-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:center}
+.cta-vans h2{margin-inline:0;font-size:clamp(1.9rem,3.4vw,3rem);max-width:none}
+.cta-vans p{margin-inline:0}
+.cta-vans .btn-row{justify-content:flex-start}
+.cta-vans .big-phone{font-size:clamp(2rem,3.8vw,3.2rem)}
+.vans-img{position:relative;margin:0;aspect-ratio:16/10;border-radius:var(--r-lg);background:url(../img/vans-street.webp) center/cover no-repeat;box-shadow:-16px 16px 0 var(--orange),0 30px 60px -20px rgba(0,0,0,.6)}
+.vans-img::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(5,29,62,.55),transparent 35%),linear-gradient(0deg,rgba(5,29,62,.55),transparent 35%)}
+.van-tag{position:absolute;left:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:12px 20px;border-radius:999px;font:600 14px var(--f-display);box-shadow:var(--shadow)}
+.van-tag svg{width:18px;height:18px}
+.cta-vans .dots{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%);opacity:.45}
+.phero.vans{min-height:640px;display:flex;align-items:center}
+.phero.vans .hero-bg{background-image:linear-gradient(100deg,var(--navy) 22%,rgba(5,29,62,.55) 55%,rgba(5,29,62,.1)),var(--ph-img,none);background-position:right 70%}
+@media (max-width:900px){
+  .cta-grid{grid-template-columns:1fr}
+  .vans-img{order:-1;margin-bottom:10px}
+  .van-tag{font-size:12px;padding:9px 14px;left:12px;bottom:12px}
+  .phero.vans .hero-bg{background-image:linear-gradient(180deg,rgba(5,29,62,.9),rgba(5,29,62,.75)),var(--ph-img,none)}
+}

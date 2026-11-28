@@ -171,11 +171,17 @@ def layout(active, title, desc, body, extra_head=""):
 </body></html>'''
 
 def phero(crumb, h1, p, bg):
-    return f'''<section class="phero on-dark"><div class="hero-bg" style="--ph-img:url(../img/generated/{bg}.webp),url(../img/{PH_FALLBACK[bg]}.webp)"></div><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div>
+    return f'''<section class="phero on-dark{' vans' if bg == 'hero-contact' else ''}"><div class="hero-bg" style="--ph-img:url(../img/generated/{bg}.webp),url(../img/{PH_FALLBACK[bg]}.webp)"></div><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div>
 <div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span>/</span><b>{crumb}</b></div><h1 data-reveal>{h1}</h1><p data-reveal style="--d:1">{p}</p></div></section>'''
-PH_FALLBACK = {"hero-about": "crew-interior-prep", "hero-services": "kitchen-beams-finished", "hero-work": "blue-porch-house", "hero-contact": "van-street"}
+PH_FALLBACK = {"hero-about": "crew-interior-prep", "hero-services": "kitchen-beams-finished", "hero-work": "blue-porch-house", "hero-contact": "vans-street"}
 
-def cta(h2, p, bg="cta-band"):
+def cta(h2, p, bg="cta-band", vans=False):
+    if vans:
+        return f'''<section class="cta cta-vans on-dark"><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div>
+<div class="wrap cta-grid"><div class="cta-copy"><span class="eyebrow" data-reveal>Free estimate</span><h2 data-reveal>{h2}</h2><p data-reveal style="--d:1">{p}</p>
+<a class="big-phone" href="{PHONE_HREF}" data-reveal style="--d:2">{PHONE}</a>
+<div class="btn-row" data-reveal style="--d:3"><a class="btn" href="contact.html" data-magnetic>Request Free Quote {I["arrow"]}</a><a class="btn ghost" href="our-work.html">See Our Work</a></div></div>
+<figure class="vans-img" data-reveal="right" role="img" aria-label="Nolasco's Home Improvement vans parked in downtown Lynn"><span class="van-tag">{I["shield"]} Fully insured · No job is too big or too small</span></figure></div></section></section>'''
     return f'''<section class="cta on-dark"><div class="hero-bg" style="--cta-img:url(../img/generated/{bg}.webp),url(../img/{CTA_FALLBACK})"></div><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div><div class="dots r" aria-hidden="true"></div>
 <div class="wrap"><span class="eyebrow" data-reveal>Free estimate</span><h2 data-reveal>{h2}</h2><p data-reveal style="--d:1">{p}</p>
 <a class="big-phone" href="{PHONE_HREF}" data-reveal style="--d:2">{PHONE}</a>
@@ -260,7 +266,7 @@ def home():
 <div class="arrows"><button class="arrow" data-for="pj" data-dir="prev" aria-label="Previous">{I["left"]}</button><button class="arrow" data-for="pj" data-dir="next" aria-label="Next">{I["arrow"]}</button><a class="btn dark sm" href="our-work.html" style="margin-left:10px">View all projects {I["arrow"]}</a></div></div></div></div>
 <div class="scroller" data-arrows="pj">{proj}</div></section>
 
-{cta("Need expert carpentry or remodeling help? We've got you covered!", "Whether you're planning a small repair or a complete renovation, call us today or request a free quote.")}
+{cta("Need expert carpentry or remodeling help? We've got you covered!", "Whether you're planning a small repair or a complete renovation, call us today or request a free quote.", vans=True)}
 {reviews()}'''
     return layout("index.html", "Nolasco's Home Improvement — Quality Work Guaranteed | Lynn, MA",
                   "Fast and reliable home improvement in Lynn, MA. Painting, carpentry, kitchen & bathroom remodeling, windows & doors, decking & siding. Fully insured. Free estimates.", body, jsonld())
@@ -297,9 +303,9 @@ def about():
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="trio">
 <figure data-reveal="zoom"><img src="assets/img/crew-wallpaper.webp" alt="Crew installing an accent wall" loading="lazy" style="object-position:center 30%"><figcaption>Skilled, polite crews</figcaption></figure>
 <figure data-reveal="zoom" data-d="1"><img src="assets/img/door-installer.webp" alt="Door installation" loading="lazy"><figcaption>Detail on every install</figcaption></figure>
-<figure data-reveal="zoom" data-d="2"><img src="assets/img/hero-vans.webp" alt="Nolasco's vans in town" loading="lazy" style="object-position:30% 70%"><figcaption>Your neighbors in Lynn</figcaption></figure></div></div></section>
+<figure data-reveal="zoom" data-d="2"><img src="assets/img/vans-street.webp" alt="Nolasco's vans in town" loading="lazy" style="object-position:30% 70%"><figcaption>Your neighbors in Lynn</figcaption></figure></div></div></section>
 {reviews()}
-{cta("Need any remodeling help?", "Ready to transform your home? The first step is a conversation — call us or request a free, no-obligation estimate.")}'''
+{cta("Need any remodeling help?", "Ready to transform your home? The first step is a conversation — call us or request a free, no-obligation estimate.", vans=True)}'''
     return layout("about.html", "About Us — Nolasco's Home Improvement | Lynn, MA", "15 years of experience. Founded by Ronny Nolasco, Nolasco's Home Improvement is a licensed and insured Lynn-based contractor built on integrity and craftsmanship.", body, jsonld())
 
 # ---------------------------------------------------------------- SERVICES
