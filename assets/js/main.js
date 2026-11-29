@@ -64,21 +64,6 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* ---- Hero: slides, tilt, spotlight ---- */
-  const hero = $('.hero');
-  if (hero) {
-    const slides = $$('.house-shape .slide'), cap = $('.house-cap span');
-    let i = 0;
-    const show = n => { slides.forEach((s, k) => s.classList.toggle('on', k === n)); cap && (cap.textContent = slides[n].dataset.cap); };
-    if (slides.length) { show(0); !reduce && setInterval(() => { i = (i + 1) % slides.length; show(i); }, 4800); }
-    const tilt = $('.house-in');
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      hero.style.setProperty('--mx', (x * 100) + '%'); hero.style.setProperty('--my', (y * 100) + '%');
-      if (tilt && fine && !reduce) tilt.style.transform = `rotateY(${(x - .5) * 12}deg) rotateX(${(.5 - y) * 10}deg)`;
-    });
-    hero.addEventListener('pointerleave', () => tilt && (tilt.style.transform = ''));
-  }
   /* parallax for [data-par] */
   const pars = $$('[data-par]');
   function parallax() {
@@ -86,13 +71,6 @@
     pars.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * parseFloat(el.dataset.par)}px)`; });
   }
-
-  /* ---- Magnetic buttons ---- */
-  if (fine && !reduce) $$('[data-magnetic]').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
-    b.addEventListener('pointerleave', () => (b.style.transform = ''));
-  });
 
   /* ---- Service panels (accordion) ---- */
   const panels = $$('.panel');

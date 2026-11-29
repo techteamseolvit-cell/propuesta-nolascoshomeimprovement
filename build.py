@@ -114,7 +114,7 @@ def header(active):
     for href, label in NAV:
         cur = ' aria-current="page"' if href == active else ""
         if label == "Services":
-            sub = "".join(f'<li><a href="services.html#{s[0]}">{img(s[3], "", "", False)}{e(s[1])}</a></li>' for s in SERVICES)
+            sub = "".join(f'<li><a href="services.html#{s[0]}"><span class="ic">{I[s[6]]}</span>{e(s[1])}</a></li>' for s in SERVICES)
             items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label}{I["chev"]}</a><ul class="sub">{sub}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
@@ -125,7 +125,7 @@ def header(active):
 <a class="brand" href="index.html" aria-label="Nolasco's Home Improvement — Home"><img src="assets/img/logo.png" alt="Nolasco's Home Improvement" width="386" height="210"></a>
 <ul class="menu">{"".join(items)}</ul>
 <div class="nav-cta"><a class="phone-pill" href="{PHONE_HREF}"><span class="ic">{I["phone"]}</span><b>{PHONE}</b></a>
-<a class="btn sm" href="contact.html" data-magnetic>Free Estimate {I["arrow"]}</a>
+<a class="btn sm" href="contact.html">Free Estimate {I["arrow"]}</a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </div></header>
 <nav class="drawer" aria-label="Mobile">{drawer}<div class="mini">{mini}</div>
@@ -171,21 +171,22 @@ def layout(active, title, desc, body, extra_head=""):
 </body></html>'''
 
 def phero(crumb, h1, p, bg):
-    return f'''<section class="phero on-dark{' vans' if bg == 'hero-contact' else ''}"><div class="hero-bg" style="--ph-img:url(../img/generated/{bg}.webp),url(../img/{PH_FALLBACK[bg]}.webp)"></div><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div>
+    return f'''<section class="phero on-dark{' vans' if bg == 'hero-contact' else ''}"><div class="hero-bg" style="--ph-img:url(../img/generated/{bg}.webp),url(../img/{PH_FALLBACK[bg]}.webp)"></div><div class="dots" aria-hidden="true"></div>
 <div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span>/</span><b>{crumb}</b></div><h1 data-reveal>{h1}</h1><p data-reveal style="--d:1">{p}</p></div></section>'''
-PH_FALLBACK = {"hero-about": "crew-interior-prep", "hero-services": "kitchen-beams-finished", "hero-work": "blue-porch-house", "hero-contact": "vans-street"}
+# One photo per hero, never reused elsewhere on the same page
+PH_FALLBACK = {"hero-about": "house-exterior-prep", "hero-services": "green-historic-house", "hero-work": "van-street", "hero-contact": "vans-street"}
 
 def cta(h2, p, bg="cta-band", vans=False):
     if vans:
-        return f'''<section class="cta cta-vans on-dark"><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div>
+        return f'''<section class="cta cta-vans on-dark"><div class="dots" aria-hidden="true"></div>
 <div class="wrap cta-grid"><div class="cta-copy"><span class="eyebrow" data-reveal>Free estimate</span><h2 data-reveal>{h2}</h2><p data-reveal style="--d:1">{p}</p>
 <a class="big-phone" href="{PHONE_HREF}" data-reveal style="--d:2">{PHONE}</a>
-<div class="btn-row" data-reveal style="--d:3"><a class="btn" href="contact.html" data-magnetic>Request Free Quote {I["arrow"]}</a><a class="btn ghost" href="our-work.html">See Our Work</a></div></div>
-<figure class="vans-img" data-reveal="right" role="img" aria-label="Nolasco's Home Improvement vans parked in downtown Lynn"><span class="van-tag">{I["shield"]} Fully insured · No job is too big or too small</span></figure></div></section></section>'''
-    return f'''<section class="cta on-dark"><div class="hero-bg" style="--cta-img:url(../img/generated/{bg}.webp),url(../img/{CTA_FALLBACK})"></div><div class="grid-bg"></div><div class="dots" aria-hidden="true"></div><div class="dots r" aria-hidden="true"></div>
+<div class="btn-row" data-reveal style="--d:3"><a class="btn" href="contact.html">Request Free Quote {I["arrow"]}</a><a class="btn ghost" href="our-work.html">See Our Work</a></div></div>
+<figure class="vans-img" data-reveal="right" role="img" aria-label="Nolasco's Home Improvement vans parked in downtown Lynn"><span class="van-tag">{I["shield"]} Fully insured · No job is too big or too small</span></figure></div></section>'''
+    return f'''<section class="cta on-dark"><div class="hero-bg"></div><div class="dots" aria-hidden="true"></div><div class="dots r" aria-hidden="true"></div>
 <div class="wrap"><span class="eyebrow" data-reveal>Free estimate</span><h2 data-reveal>{h2}</h2><p data-reveal style="--d:1">{p}</p>
 <a class="big-phone" href="{PHONE_HREF}" data-reveal style="--d:2">{PHONE}</a>
-<div class="btn-row" data-reveal style="--d:3"><a class="btn" href="contact.html" data-magnetic>Request Free Quote {I["arrow"]}</a><a class="btn ghost" href="our-work.html">See Our Work</a></div></div></section>'''
+<div class="btn-row" data-reveal style="--d:3"><a class="btn" href="contact.html">Request Free Quote {I["arrow"]}</a><a class="btn ghost" href="our-work.html">See Our Work</a></div></div></section>'''
 CTA_FALLBACK = "hero-vans.webp"
 
 def reviews(dark=False):
@@ -201,33 +202,29 @@ def jsonld():
 
 # ---------------------------------------------------------------- HOME
 def home():
-    slides = [("kitchen-beams-finished", "Kitchen Remodeling"), ("blue-porch-house", "Residential Painting"), ("marble-shower", "Bathroom Remodeling"),
-              ("deck-finished", "Decking & Siding"), ("mudroom-bench", "Carpentry Services")]
-    sl = "".join(f'<div class="slide" data-cap="{c}">{img(n, c, "", False)}</div>' for n, c in slides)
     words = lambda t, off: "".join(f'<span class="w"><span style="--i:{off + k}">{w}</span></span> ' for k, w in enumerate(t.split()))
     mq = "".join(f'<span>{e(s[1])}</span>' for s in SERVICES) * 2
     panels = "".join(f'''<a class="scard" href="services.html#{s[0]}" data-reveal data-d="{k % 4}"><div class="scard-img">{img(s[3], s[1])}</div>
 <div class="scard-body"><span class="scard-ic">{I[s[6]]}</span><h3>{e(s[1])}</h3><p>{e(s[2])}</p><span class="link-arrow">Learn more {I["arrow"]}</span></div></a>''' for k, s in enumerate(SERVICES))
     steps = "".join(f'<div class="step"><span class="n">{k + 1}</span><h3>{t}</h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tg)}</ul></div>' for k, (t, d, tg) in enumerate(STEPS))
-    latest = [("kitchen-beams-finished", "kitchen", "Open kitchen with beams"), ("blue-porch-house", "painting", "Exterior paint & porch"), ("marble-shower", "bath", "Marble tile shower"),
-              ("deck-finished", "exterior", "Finished deck"), ("mudroom-bench", "carpentry", "Custom mudroom bench"), ("window-install-siding", "windows", "Window installation"),
-              ("storefront-commercial", "commercial", "Commercial storefront")]
+    latest = [("blue-porch-house", "painting", "Exterior paint & porch"), ("kitchen-beams-open", "kitchen", "Open-plan kitchen"), ("bath-hex-tile", "bath", "Hex tile shower"),
+              ("cabinets-laundry", "carpentry", "Custom cabinets & counter"), ("siding-tyvek", "exterior", "Siding installation"), ("red-front-door", "windows", "Bold red front door"),
+              ("garage-floor-coating", "commercial", "Shop floor coating")]
     proj = "".join(f'<a class="proj" href="our-work.html#{c}" draggable="false">{img(n, t)}<div class="t"><small>{CATN[c]}</small><h3>{t}</h3></div></a>' for n, c, t in latest)
     h1 = (words("Quality", 0) + '<span class="w"><span style="--i:1"><span class="wipe">Work</span></span></span><br>' + words("Guaranteed.", 2))
     opts = "".join(f'<option>{e(s[1])}</option>' for s in SERVICES)
     body = f'''
-<section class="hero on-dark"><div class="hero-bg" style="--hero-img:url(../img/generated/hero-home.webp)"></div><div class="grid-bg"></div><div class="glow"></div><div class="dots" aria-hidden="true"></div>
+<section class="hero on-dark"><div class="hero-bg"></div>
 <div class="wrap hero-grid"><div>
 <span class="eyebrow" style="animation:fadeUp .8s .05s both">Lynn, MA · Fully insured</span>
 <h1 class="h-xl">{h1}</h1>
 <p class="lead">Fast and reliable home improvement or emergency repairs. Renovations, remodeling and carpentry for homes and businesses — delivered with skill, dedication and attention to detail.</p>
-<div class="btn-row"><a class="btn" href="contact.html" data-magnetic>Get Free Estimate {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div>
+<div class="btn-row"><a class="btn" href="contact.html">Get Free Estimate {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div>
 <div class="hero-badges"><span>{I["shield"]} Licensed &amp; insured</span><span>{I["tag"]} Free estimates</span><span>{I["clock"]} Mon–Fri 7am–6pm</span></div>
 </div>
-<div class="house"><div class="house-outline"></div><div class="house-in"><div class="house-shape">{sl}<div class="house-cap"><span>Kitchen Remodeling</span></div></div></div>
+<div class="hero-photos"><figure class="hp1">{img("kitchen-island", "Custom kitchen island with coffered ceiling", "", False)}</figure><figure class="hp2">{img("green-historic-house", "Repainted historic home", "", False)}</figure><figure class="hp3">{img("bath-vanity-teal", "Double-vanity bathroom", "", False)}</figure>
 <div class="chip c1"><span class="ic">{I["shield"]}</span><div>Fully Insured<br><span style="font-weight:500;opacity:.7">Licensed in Lynn</span></div></div>
-<div class="chip c2"><div><span class="stars">★★★★★</span><b>Excellent</b><span style="font-weight:500;opacity:.7">5 Google reviews</span></div></div></div></div>
-<div class="scroll-cue"><i></i>Scroll</div></section>
+<div class="chip c2"><div><span class="stars">★★★★★</span><b>Excellent</b><span style="font-weight:500;opacity:.7">5 Google reviews</span></div></div></div></div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{mq}</div></div>
 
 <section class="sec"><div class="wrap welcome">
@@ -254,11 +251,11 @@ def home():
 <div class="field"><label for="m-n">Your name</label><input id="m-n" name="name" autocomplete="name" required></div>
 <div class="field"><label for="m-p">Phone</label><input id="m-p" name="phone" type="tel" autocomplete="tel" required></div>
 <div class="field"><label for="m-s">Service</label><select id="m-s" name="service">{opts}</select></div>
-<button class="btn" type="submit" data-magnetic>Request Free Quote {I["arrow"]}</button></form></div></section>
+<button class="btn" type="submit">Request Free Quote {I["arrow"]}</button></form></div></section>
 
 <section class="sec bg-navy grid on-dark"><div class="wrap process"><div class="sticky"><span class="eyebrow" data-reveal>Our process</span><h2 class="h-lg" data-reveal>Our Project <span class="wipe">Workflow</span></h2>
 <p class="lead" data-reveal>From the initial consultation to the final walkthrough, Nolasco's Home Improvement follows a clear, structured process designed to ensure quality, transparency, and your complete satisfaction. A well-managed project is the key to a stress-free renovation experience.</p>
-<a class="btn" href="contact.html" data-magnetic style="margin-top:10px">Start Your Project {I["arrow"]}</a></div>
+<a class="btn" href="contact.html" style="margin-top:10px">Start Your Project {I["arrow"]}</a></div>
 <div class="steps"><div class="fill"></div>{steps}</div></div></section>
 
 <section class="sec" style="padding-bottom:40px"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>Our work</span><h2 class="h-lg" data-reveal>Our Latest <span class="wipe">Projects</span></h2></div>
@@ -281,12 +278,12 @@ def about():
     body = phero("About Us", 'The Nolasco\'s Home Improvement Story with <span class="accent">15 Years</span> of Experience', "A Lynn-based company built on hard work, integrity, and exceptional craftsmanship.", "hero-about") + f'''
 <section class="sec"><div class="wrap split">
 <div class="photo-stack" data-reveal="left"><div class="dots" aria-hidden="true"></div>
-<img class="a" src="assets/img/crew-interior-prep.webp" alt="Our crew preparing an interior" loading="lazy"><img class="b" src="assets/img/van-street.webp" alt="Nolasco's Home Improvement van" loading="lazy"></div>
+<img class="a" src="assets/img/crew-interior-prep.webp" alt="Our crew preparing an interior" loading="lazy"><img class="b" src="assets/img/yellow-building-scaffold.webp" alt="Our crew working on a large building exterior" loading="lazy"></div>
 <div><span class="eyebrow" data-reveal>Our story</span><h2 class="h-lg" data-reveal>Hard work, integrity and <span class="wipe">craftsmanship</span></h2>
 <p class="lead" data-reveal>Founded by Ronny Nolasco, Nolasco's Home Improvement is a Lynn-based company built on a foundation of hard work, integrity, and exceptional craftsmanship. With years of experience in the trade, we understand the importance of trust and reliability when inviting someone into your home.</p>
 <p data-reveal>We are not just contractors — we are your neighbors. We are committed to improving our community, one project at a time. Our focus is on clear communication, transparent pricing, and delivering results that exceed expectations.</p>
 <p data-reveal><b>We are fully licensed and insured for your protection.</b></p>
-<div class="btn-row" data-reveal><a class="btn" href="contact.html" data-magnetic>Request Free Quote {I["arrow"]}</a><a class="btn dark" href="our-work.html">See our work</a></div></div></div></section>
+<div class="btn-row" data-reveal><a class="btn" href="contact.html">Request Free Quote {I["arrow"]}</a><a class="btn dark" href="our-work.html">See our work</a></div></div></div></section>
 
 <section class="sec bg-paper" style="padding-top:60px"><div class="wrap"><div class="stats" style="border:0;margin:0">
 <div class="stat" data-reveal><b><span data-count="15">0</span><em>+</em></b><span>Years of experience</span></div><div class="stat" data-reveal data-d="1"><b data-count="8">0</b><span>Specialty services</span></div>
@@ -303,7 +300,7 @@ def about():
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="trio">
 <figure data-reveal="zoom"><img src="assets/img/crew-wallpaper.webp" alt="Crew installing an accent wall" loading="lazy" style="object-position:center 30%"><figcaption>Skilled, polite crews</figcaption></figure>
 <figure data-reveal="zoom" data-d="1"><img src="assets/img/door-installer.webp" alt="Door installation" loading="lazy"><figcaption>Detail on every install</figcaption></figure>
-<figure data-reveal="zoom" data-d="2"><img src="assets/img/vans-street.webp" alt="Nolasco's vans in town" loading="lazy" style="object-position:30% 70%"><figcaption>Your neighbors in Lynn</figcaption></figure></div></div></section>
+<figure data-reveal="zoom" data-d="2"><img src="assets/img/green-historic-house.webp" alt="Historic Lynn home after an exterior repaint" loading="lazy"><figcaption>Caring for Lynn's homes</figcaption></figure></div></div></section>
 {reviews()}
 {cta("Need any remodeling help?", "Ready to transform your home? The first step is a conversation — call us or request a free, no-obligation estimate.", vans=True)}'''
     return layout("about.html", "About Us — Nolasco's Home Improvement | Lynn, MA", "15 years of experience. Founded by Ronny Nolasco, Nolasco's Home Improvement is a licensed and insured Lynn-based contractor built on integrity and craftsmanship.", body, jsonld())
@@ -320,7 +317,7 @@ def services():
 <section class="sec"><div class="wrap svc-layout"><nav class="svc-nav" aria-label="Services">{nav}</nav><div class="svc-list">{blocks}</div></div></section>
 <section class="sec bg-navy grid on-dark roof"><div class="wrap split"><div><span class="eyebrow" data-reveal>Also available</span><h2 class="h-lg" data-reveal>Custom Wooden Work &amp; <span class="wipe">Job Order Contracting</span></h2>
 <p class="lead" data-reveal>General contractors use our service on commercial projects for small developments, multi-tenant properties and commercial properties. Creative designers, the latest technology and custom wooden work — one team, every service.</p>
-<div class="btn-row" data-reveal><a class="btn" href="contact.html" data-magnetic>Talk to our team {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div></div>
+<div class="btn-row" data-reveal><a class="btn" href="contact.html">Talk to our team {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div></div>
 <div class="feat-grid">{"".join(f'<div class="feat" data-reveal data-d="{k}">{ic}<h4>{t}</h4></div>' for k, (ic, t) in enumerate([(I["shield"], "Fully Insured"), (I["tag"], "Free Estimates"), (I["hammer"], "Custom Wooden Work"), (I["pencil"], "Creative Designers")]))}</div></div></section>
 {cta("Need any remodeling help?", "Tell us about your project and get a clear plan with honest pricing.")}'''
     return layout("services.html", "Services — Nolasco's Home Improvement | Lynn, MA", "Residential painting, commercial renovations, carpentry, kitchen & bathroom remodeling, pressure cleaning, windows & doors, decking & siding in Lynn, MA.", body, jsonld())
