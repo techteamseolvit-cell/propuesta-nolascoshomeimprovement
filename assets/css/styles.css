@@ -532,3 +532,49 @@ a.info-card:hover small{color:var(--sky)}
 /* Reviews widget: fall back to Poppins if Trustindex's font can't load */
 .ti-widget.ti-goog .ti-widget-container,.ti-widget.ti-goog .ti-widget-container *{font-family:"Trustindex Poppins",Poppins,sans-serif}
 .reviews-sec .ti-widget{margin-top:20px}
+
+/* ==========================================================================
+   Service page template (each block = one native Elementor widget + a CSS class)
+   Hero .svc-hero · Intro .svc-intro · Benefits .svc-benefits · Gallery .svc-gallery
+   Process .svc-process · FAQ .svc-faq · Related .svc-related
+   ========================================================================== */
+.svc-hero .btn-row{margin-top:30px}
+.svc-photo{margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/4.4;box-shadow:-14px 14px 0 var(--orange),var(--shadow)}
+.svc-photo img{width:100%;height:100%;object-fit:cover}
+.svc-intro .ticks{margin:22px 0 30px}
+.values.three{grid-template-columns:repeat(3,1fr)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc-grid figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--navy)}
+.svc-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.svc-grid figure:hover img{transform:scale(1.06)}
+.svc-grid figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(5,29,62,.85);color:#fff;padding:8px 14px;border-radius:999px;font:600 13px/1.3 var(--f-display);width:fit-content;max-width:100%}
+.val.dark{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.val.dark h4{color:#fff}
+.val.dark p{color:var(--sky)}
+.val .num{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;font:700 18px var(--f-display);margin-bottom:18px}
+.wrap.narrow{max-width:900px}
+.faq{display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.faq-item[open]{border-color:var(--orange);box-shadow:var(--shadow)}
+.faq-item summary{cursor:pointer;list-style:none;padding:20px 26px;font:600 1.05rem/1.4 var(--f-display);color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--paper);color:var(--orange);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .3s,background .3s}
+.faq-item[open] summary::after{content:"–";background:var(--orange);color:#fff}
+.faq-a{padding:0 26px 22px;color:var(--muted)}
+.faq-a p{margin:0}
+.scards.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1080px){.scards.three{grid-template-columns:repeat(2,1fr)}.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.values.three,.scards.three,.svc-grid{grid-template-columns:1fr}.svc-photo{box-shadow:-8px 8px 0 var(--orange),var(--shadow)}}
+
+/* ---------- Owner portrait: keep ≥20px of space above the head ---------- */
+.portrait img{height:calc(100% - 28px)}
+
+/* ---------- Reviews = white, footer = soft sky blue (logo sits on it seamlessly) ---------- */
+.reviews-sec{background:#fff}
+.footer{background:#d6e4f5;border-top:4px solid var(--orange)}
+.footer .dots{opacity:.35}
+.f-bottom{border-top-color:rgba(5,29,62,.18)}
+.ribbon{background:rgba(5,29,62,.1);color:var(--navy)}
+
+.svc-grid.n2,.svc-grid.n4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:720px){.svc-grid.n2,.svc-grid.n4{grid-template-columns:1fr}}

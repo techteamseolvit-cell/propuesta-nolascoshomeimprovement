@@ -2,7 +2,8 @@
 """Genera las páginas estáticas (index, about, services, our-work, contact) a partir de
 plantillas y datos compartidos. Uso:  python3 build.py
 Todo el contenido proviene de https://nolascoshomeimprovement.com (ver CONTENT-SOURCE.md)."""
-import html, pathlib
+import html, json, pathlib
+from services_data import DETAIL
 
 ROOT = pathlib.Path(__file__).parent
 PHONE, PHONE_HREF = "617-407-2096", "tel:+16174072096"
@@ -112,14 +113,14 @@ NAV = [("index.html", "Home"), ("about.html", "About Us"), ("services.html", "Se
 def header(active):
     items = []
     for href, label in NAV:
-        cur = ' aria-current="page"' if href == active else ""
+        cur = ' aria-current="page"' if (href == active or (href == "services.html" and active in SV_PAGES)) else ""
         if label == "Services":
-            sub = "".join(f'<li><a href="services.html#{s[0]}"><span class="ic">{I[s[6]]}</span>{e(s[1])}</a></li>' for s in SERVICES)
+            sub = "".join(f'<li><a href="{s[0]}.html"><span class="ic">{I[s[6]]}</span>{e(s[1])}</a></li>' for s in SERVICES)
             items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label}{I["chev"]}</a><ul class="sub">{sub}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     drawer = "".join(f'<a class="big" href="{h}">{l}</a>' for h, l in NAV)
-    mini = "".join(f'<a href="services.html#{s[0]}">{e(s[1])}</a>' for s in SERVICES)
+    mini = "".join(f'<a href="{s[0]}.html">{e(s[1])}</a>' for s in SERVICES)
     return f'''<div class="progress" aria-hidden="true"><i></i></div>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="index.html" aria-label="Nolasco's Home Improvement — Home"><img src="assets/img/logo.png" alt="Nolasco's Home Improvement" width="386" height="210"></a>
@@ -132,7 +133,7 @@ def header(active):
 <div class="btn-row"><a class="btn" href="contact.html">Get Free Estimate {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div></nav>'''
 
 def footer():
-    svc = "".join(f'<li><a href="services.html#{s[0]}">{e(s[1])}</a></li>' for s in SERVICES)
+    svc = "".join(f'<li><a href="{s[0]}.html">{e(s[1])}</a></li>' for s in SERVICES)
     return f'''<footer class="footer"><div class="dots" aria-hidden="true"></div><div class="wrap">
 <div class="f-grid">
 <div><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="Nolasco's Home Improvement" width="386" height="210" loading="lazy"></a>
@@ -202,7 +203,7 @@ def jsonld():
 def home():
     words = lambda t, off: "".join(f'<span class="w"><span style="--i:{off + k}">{w}</span></span> ' for k, w in enumerate(t.split()))
     mq = "".join(f'<span>{e(s[1])}</span>' for s in SERVICES) * 2
-    panels = "".join(f'''<a class="scard" href="services.html#{s[0]}" data-reveal data-d="{k % 4}"><div class="scard-img">{img(s[3], s[1])}</div>
+    panels = "".join(f'''<a class="scard" href="{s[0]}.html" data-reveal data-d="{k % 4}"><div class="scard-img">{img(s[3], s[1])}</div>
 <div class="scard-body"><span class="scard-ic">{I[s[6]]}</span><h3>{e(s[1])}</h3><p>{e(s[2])}</p><span class="link-arrow">Learn more {I["arrow"]}</span></div></a>''' for k, s in enumerate(SERVICES))
     steps = "".join(f'<div class="step"><span class="n">{k + 1}</span><h3>{t}</h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in tg)}</ul></div>' for k, (t, d, tg) in enumerate(STEPS))
     latest = [("blue-porch-house", "painting", "Exterior paint & porch"), ("kitchen-beams-open", "kitchen", "Open-plan kitchen"), ("bath-hex-tile", "bath", "Hex tile shower"),
@@ -309,7 +310,7 @@ def services():
     blocks = "".join(f'''<article class="svc" id="{s[0]}"><div class="svc-img" data-reveal="zoom">{img(s[3], s[1])}{img(s[4], "")}<span class="no">0{k + 1}</span></div>
 <div data-reveal="{'left' if k % 2 else 'right'}"><span class="eyebrow">{e(s[1])}</span><h2>{e(s[2])}</h2>
 <ul class="ticks">{"".join(f"<li>{I['check']}{e(b)}</li>" for b in s[5])}</ul>
-<div class="btn-row"><a class="btn" href="contact.html?service={e(s[1]).replace(" ", "%20").replace("&amp;", "%26")}">Get a free quote {I["arrow"]}</a><a class="link-arrow" href="our-work.html#{CAT_OF[s[0]]}">See projects {I["arrow"]}</a></div></div></article>''' for k, s in enumerate(SERVICES))
+<div class="btn-row"><a class="btn" href="{s[0]}.html">Learn more {I["arrow"]}</a><a class="btn dark" href="contact.html?service={e(s[1]).replace(" ", "%20").replace("&amp;", "%26")}">Free quote</a><a class="link-arrow" href="our-work.html#{CAT_OF[s[0]]}">See projects {I["arrow"]}</a></div></div></article>''' for k, s in enumerate(SERVICES))
     body = phero("Services", 'Trusted Home Improvement Services for the <span class="accent">Lynn Community</span>',
                  "Nolasco's Home Improvement is your trusted partner for comprehensive home renovation and repair services in the Lynn area. From intricate carpentry and interior painting to full-scale kitchen and bathroom remodels, our skilled team handles every project with the same commitment to excellence and meticulous attention to detail.", "hero-services") + f'''
 <section class="sec"><div class="wrap svc-layout"><nav class="svc-nav" aria-label="Services">{nav}</nav><div class="svc-list">{blocks}</div></div></section>
@@ -374,8 +375,71 @@ def contact():
 <div class="val" data-reveal data-d="2" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)">{I["hammer"]}<h4 style="color:#fff">3. We build</h4><p style="color:var(--sky)">Skilled crews deliver quality work, on schedule.</p></div></div></div></section>'''
     return layout("contact.html", "Contact Us — Free Estimate | Nolasco's Home Improvement", "Contact Nolasco's Home Improvement in Lynn, MA for a free, no-obligation estimate. Call 617-407-2096. Mon–Fri 7am–6pm.", body, jsonld())
 
+
+# ---------------------------------------------------------------- SERVICE PAGES (one template, 8 services)
+SV_PAGES = {f"{s[0]}.html" for s in SERVICES}
+
+def service_page(k):
+    s = SERVICES[k]
+    slug, name, short, im1, im2, bullets, icon = s
+    d = DETAIL[slug]
+    lname = name.replace("&", "&amp;")
+    # photos: hero = im1, intro image = im2, gallery = remaining photos of the category (never repeated on the page)
+    cat = CAT_OF[slug]
+    used = {im1, im2}
+    gal = [g for g in GALLERY if g[1] == cat and g[0] not in used]
+    gal += [g for g in GALLERY if g[0] in d.get("extra_gallery", []) and g[0] not in used and g not in gal]
+    gal = gal[:6]
+    # hero (Elementor: Container with background image + overlay > Breadcrumbs/Text, Heading H1, Text Editor, Button x2)
+    hero = f'''<section class="phero on-dark svc-hero"><div class="hero-bg" style="--ph-img:url(../img/{im1}.webp)"></div><div class="dots" aria-hidden="true"></div>
+<div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><b>{lname}</b></div>
+<h1 data-reveal>{d["h1"]}</h1><p data-reveal style="--d:1">{e(d["lead"])}</p>
+<div class="btn-row" data-reveal style="--d:2"><a class="btn" href="contact.html?service={e(name).replace(" ", "%20").replace("&amp;", "%26")}">Get a free quote {I["arrow"]}</a><a class="btn ghost" href="{PHONE_HREF}">{I["phone"]} {PHONE}</a></div></div></section>'''
+    # intro (Elementor: 2-column Container > Image | Heading eyebrow, Heading H2, Text Editor x2, Icon List, Button)
+    ticks = "".join(f'<li>{I["check"]}{e(b)}</li>' for b in bullets)
+    paras = "".join(f'<p data-reveal>{e(t)}</p>' for t in d["intro"])
+    intro = f'''<section class="sec svc-intro"><div class="wrap split">
+<figure class="svc-photo" data-reveal="left"><img src="assets/img/{im2}.webp" alt="{e(name)} project by Nolasco's Home Improvement in Lynn, MA" loading="lazy"></figure>
+<div><span class="eyebrow" data-reveal>{lname}</span><h2 class="h-lg" data-reveal>{e(d["intro_h2"])}</h2>{paras}
+<ul class="ticks" data-reveal>{ticks}</ul>
+<div class="btn-row" data-reveal><a class="btn" href="contact.html">Request free quote {I["arrow"]}</a><a class="btn dark" href="our-work.html#{cat}">See our work</a></div></div></div></section>'''
+    # benefits (Elementor: Heading + Icon Box x4)
+    ben = "".join(f'<div class="val" data-reveal data-d="{i}">{I[ic]}<h4>{e(t)}</h4><p>{e(x)}</p></div>' for i, (ic, t, x) in enumerate(d["benefits"]))
+    benefits = f'''<section class="sec bg-paper svc-benefits"><div class="wrap"><div class="sec-head center"><span class="eyebrow" data-reveal>What's included</span><h2 class="h-lg" data-reveal>{lname} <span class="wipe">done right</span></h2></div>
+<div class="values">{ben}</div></div></section>'''
+    # gallery (Elementor: Heading + Image Gallery, 3 columns, lightbox on)
+    figs = "".join(f'<figure data-reveal data-d="{i % 3}">{img(n, cap)}<figcaption>{e(cap)}</figcaption></figure>' for i, (n, c, cap) in enumerate(gal))
+    gallery = f'''<section class="sec svc-gallery"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>Recent work</span><h2 class="h-lg" data-reveal>{lname} <span class="wipe">projects</span></h2></div>
+<a class="link-arrow" href="our-work.html#{cat}" data-reveal>View all projects {I["arrow"]}</a></div><div class="svc-grid n{len(gal)}">{figs}</div></div></section>''' if gal else ""
+    # process (Elementor: dark Container > Heading + Icon Box x3 with number)
+    st = "".join(f'<div class="val dark" data-reveal data-d="{i}"><span class="num">{i + 1}</span><h4>{e(t)}</h4><p>{e(x)}</p></div>' for i, (t, x) in enumerate(d["steps"]))
+    process = f'''<section class="sec bg-navy on-dark svc-process"><div class="wrap"><div class="sec-head center"><span class="eyebrow" data-reveal>How it works</span><h2 class="h-lg" data-reveal>Simple, clear and <span class="wipe">stress-free</span></h2></div>
+<div class="values three">{st}</div></div></section>'''
+    # FAQ (Elementor: Heading + Accordion widget; same Q&A feed the FAQPage schema)
+    faqs = list(d["faqs"]) + [("Are you licensed and insured?", "Yes. Nolasco's Home Improvement is fully licensed and insured for your protection."),
+                              (f"Do you offer free estimates for {name.lower()} in Lynn, MA?", f"Yes. Estimates are free and come with no obligation. Call {PHONE} or send us a request online — we serve Lynn and the surrounding area.")]
+    fq = "".join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{e(q)}</summary><div class="faq-a"><p>{e(a)}</p></div></details>' for i, (q, a) in enumerate(faqs))
+    faq = f'''<section class="sec bg-paper svc-faq"><div class="wrap narrow"><div class="sec-head center"><span class="eyebrow" data-reveal>FAQ</span><h2 class="h-lg" data-reveal>{lname} <span class="wipe">questions</span></h2></div>
+<div class="faq" data-reveal>{fq}</div></div></section>'''
+    # related services (Elementor: Heading + Image Box x3)
+    rel = [SERVICES[(k + j) % len(SERVICES)] for j in (1, 2, 3)]
+    cards = "".join(f'''<a class="scard" href="{r[0]}.html" data-reveal data-d="{i}"><div class="scard-img">{img(r[3], r[1])}</div>
+<div class="scard-body"><span class="scard-ic">{I[r[6]]}</span><h3>{e(r[1])}</h3><p>{e(r[2])}</p><span class="link-arrow">Learn more {I["arrow"]}</span></div></a>''' for i, r in enumerate(rel))
+    related = f'''<section class="sec svc-related"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>More services</span><h2 class="h-lg" data-reveal>Other ways we can <span class="wipe">help</span></h2></div>
+<a class="link-arrow" href="services.html" data-reveal>All services {I["arrow"]}</a></div><div class="scards three">{cards}</div></div></section>'''
+    body = hero + intro + benefits + gallery + process + faq + related + cta(f"Ready to start your {name.lower()} project?", "Call us today or request a free, no-obligation estimate. We serve Lynn, MA and the surrounding area.") + reviews()
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "name": f"{name} in Lynn, MA", "serviceType": name, "description": d["meta"], "areaServed": {"@type": "City", "name": "Lynn, MA"},
+         "provider": {"@type": "HomeAndConstructionBusiness", "name": "Nolasco's Home Improvement", "telephone": "+1-" + PHONE, "email": EMAIL}},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "index.html"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "services.html"}, {"@type": "ListItem", "position": 3, "name": name, "item": f"{slug}.html"}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}]}
+    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    return layout(f"{slug}.html", d["title"].replace("&", "&"), d["meta"], body, extra)
+
 if __name__ == "__main__":
-    for name, fn in [("index", home), ("about", about), ("services", services), ("our-work", work), ("contact", contact)]:
+    pages = [("index", home), ("about", about), ("services", services), ("our-work", work), ("contact", contact)]
+    pages += [(sv[0], (lambda i=i: service_page(i))) for i, sv in enumerate(SERVICES)]
+    for name, fn in pages:
         (ROOT / f"{name}.html").write_text(fn(), encoding="utf-8")
         print("built", name)
     (ROOT / ".nojekyll").write_text("")

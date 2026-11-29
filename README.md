@@ -1,7 +1,7 @@
 # Nolasco's Home Improvement — Propuesta de rediseño
 
 Sitio estático (HTML + CSS + JS, sin dependencias) con 5 páginas:
-`index.html` · `about.html` · `services.html` · `our-work.html` · `contact.html`
+`index.html` · `about.html` · `services.html` · `our-work.html` · `contact.html` + 8 páginas de servicio (ver `ELEMENTOR-TEMPLATE.md`)
 
 ## Ver en local
 Abre `index.html` en el navegador (doble clic) o `python3 -m http.server` y entra a http://localhost:8000.
