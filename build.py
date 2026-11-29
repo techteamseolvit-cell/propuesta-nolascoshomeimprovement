@@ -160,7 +160,7 @@ def layout(active, title, desc, body, extra_head=""):
 <link rel="icon" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/trustindex.css">
 <script>document.documentElement.classList.add('js')</script>{extra_head}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,12 +190,10 @@ def cta(h2, p, bg="cta-band", vans=False):
 CTA_FALLBACK = "hero-vans.webp"
 
 def reviews(dark=False):
-    cards = "".join(f'''<article class="rev"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>{e(t)}</blockquote>
-<div class="by"><span class="av">{e(n[0])}</span><div><b>{e(n)}</b><small>{d}</small></div><span class="src">GOOGLE</span></div></article>''' for n, d, t in REVIEWS)
-    return f'''<section class="sec bg-paper"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>Testimonials</span><h2 class="h-lg" data-reveal>What Our <span class="wipe">Clients</span> Say</h2></div>
-<div class="rating" data-reveal><span class="g">G</span><div><b>EXCELLENT</b><div class="st">★★★★★</div><small style="color:var(--muted)">Based on 5 Google reviews</small></div></div></div></div>
-<div class="rev-track" data-arrows="rv">{cards}</div>
-<div class="wrap"><div class="arrows" style="margin-top:6px"><button class="arrow" data-for="rv" data-dir="prev" aria-label="Previous">{I["left"]}</button><button class="arrow" data-for="rv" data-dir="next" aria-label="Next">{I["arrow"]}</button></div></div></section>'''
+    # Google Reviews widget (Trustindex): same markup + stylesheet as the current site; slider logic lives in main.js
+    widget = (ROOT / "assets" / "ti-widget.html").read_text(encoding="utf-8")
+    return f'''<section class="sec bg-paper reviews-sec"><div class="wrap"><div class="sec-head center"><span class="eyebrow" data-reveal>Testimonials</span><h2 class="h-lg" data-reveal>What Our <span class="wipe">Clients</span> Say</h2></div>
+{widget}</div></section>'''
 
 def jsonld():
     return f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Nolasco's Home Improvement","telephone":"+1-{PHONE}","email":"{EMAIL}","areaServed":"Lynn, MA","founder":"Ronny Nolasco","openingHours":"Mo-Fr 07:00-18:00","sameAs":["{FB}"],"url":"https://nolascoshomeimprovement.com"}}</script>'''

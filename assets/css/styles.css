@@ -528,3 +528,7 @@ a.info-card:hover small{color:var(--sky)}
 .social a{background:var(--navy);color:#fff}
 .f-bottom{border-top:1px solid rgba(5,29,62,.14);color:#5a6578}
 .ribbon{background:rgba(245,91,31,.14);color:var(--orange-d)}
+
+/* Reviews widget: fall back to Poppins if Trustindex's font can't load */
+.ti-widget.ti-goog .ti-widget-container,.ti-widget.ti-goog .ti-widget-container *{font-family:"Trustindex Poppins",Poppins,sans-serif}
+.reviews-sec .ti-widget{margin-top:20px}

@@ -64,6 +64,45 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
+  /* ---- Google Reviews widget (Trustindex look): columns, slider, read more ---- */
+  $$('.ti-widget').forEach(w => {
+    const box = $('.ti-widget-container', w), wrap = $('.ti-reviews-container-wrapper', w), items = $$('.ti-review-item', w);
+    if (!box || !wrap || !items.length) return;
+    const prev = $('.ti-prev', w), next = $('.ti-next', w), dot = $('.ti-controls-line .dot', w);
+    let idx = 0, timer;
+    const cols = () => Math.max(1, Math.min(10, Math.floor(w.clientWidth / 275)));
+    const visible = () => { const n = cols(); return n <= 2 ? 1 : n - 1; };
+    const go = n => {
+      const max = Math.max(0, items.length - visible());
+      idx = n > max ? 0 : n < 0 ? max : n;
+      items.forEach(it => (it.style.transform = 'translateX(' + (-idx * 100) + '%)'));
+      if (dot) { const wd = 100 / Math.max(1, max + 1); dot.style.width = wd + '%'; dot.style.left = (idx * wd) + '%'; }
+    };
+    const layout = () => { box.className = box.className.replace(/ti-col-\d+/g, '').trim() + ' ti-col-' + cols(); go(idx); };
+    const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(idx + 1), 6000); };
+    next && next.addEventListener('click', () => { go(idx + 1); play(); });
+    prev && prev.addEventListener('click', () => { go(idx - 1); play(); });
+    w.addEventListener('mouseenter', () => clearInterval(timer)); w.addEventListener('mouseleave', play);
+    let sx = null;
+    wrap.addEventListener('pointerdown', e => (sx = e.clientX));
+    wrap.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { go(idx + (e.clientX < sx ? 1 : -1)); play(); } sx = null; });
+    items.forEach(it => {
+      const txt = $('.ti-review-content', it), more = $('.ti-read-more', it);
+      if (!txt || !more) return;
+      const fit = () => {
+        const open = !!txt.dataset.open;
+        more.innerHTML = (open || txt.scrollHeight > txt.clientHeight + 2) ? '<span>' + (open ? more.dataset.collapseText : more.dataset.openText) + '</span>' : '';
+      };
+      more.addEventListener('click', () => {
+        if (txt.dataset.open) { delete txt.dataset.open; txt.style.height = ''; txt.style.webkitLineClamp = ''; }
+        else { txt.dataset.open = '1'; txt.style.webkitLineClamp = 'unset'; txt.style.height = txt.scrollHeight + 'px'; }
+        fit();
+      });
+      fit(); addEventListener('resize', () => { if (!txt.dataset.open) fit(); });
+    });
+    addEventListener('resize', layout); layout(); play();
+  });
+
   /* parallax for [data-par] */
   const pars = $$('[data-par]');
   function parallax() {
