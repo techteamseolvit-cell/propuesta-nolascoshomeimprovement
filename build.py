@@ -308,7 +308,7 @@ def about():
 def services():
     nav = "".join(f'<a href="#{s[0]}"><small>0{k + 1}</small>{e(s[1])}</a>' for k, s in enumerate(SERVICES))
     blocks = "".join(f'''<article class="svc" id="{s[0]}"><div class="svc-img" data-reveal="zoom">{img(s[3], s[1])}{img(s[4], "")}<span class="no">0{k + 1}</span></div>
-<div data-reveal="{'left' if k % 2 else 'right'}"><span class="eyebrow">{e(s[1])}</span><h2>{e(s[2])}</h2>
+<div data-reveal="{'left' if k % 2 else 'right'}"><span class="eyebrow">Service 0{k + 1}</span><h2>{e(s[1])}</h2><p class="lead">{e(s[2])}</p>
 <ul class="ticks">{"".join(f"<li>{I['check']}{e(b)}</li>" for b in s[5])}</ul>
 <div class="btn-row"><a class="btn" href="{s[0]}.html">Learn more {I["arrow"]}</a><a class="btn dark" href="contact.html?service={e(s[1]).replace(" ", "%20").replace("&amp;", "%26")}">Free quote</a><a class="link-arrow" href="our-work.html#{CAT_OF[s[0]]}">See projects {I["arrow"]}</a></div></div></article>''' for k, s in enumerate(SERVICES))
     body = phero("Services", 'Trusted Home Improvement Services for the <span class="accent">Lynn Community</span>',

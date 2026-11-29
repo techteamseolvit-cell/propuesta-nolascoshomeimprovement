@@ -36,7 +36,7 @@ p{margin:0 0 1em}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
 .eyebrow::before{content:"";width:34px;height:3px;background:currentColor;border-radius:3px}
 .h-xl{font-size:clamp(2.6rem,6.4vw,5.6rem);font-weight:800;line-height:1.02}
-.h-lg{font-size:clamp(2rem,4.2vw,3.5rem);font-weight:800}
+.h-lg{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:800;line-height:1.12;text-wrap:balance}
 .lead{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--muted);max-width:62ch}
 .on-dark .lead{color:rgba(255,255,255,.78)}
 .accent{color:var(--orange)}
@@ -148,9 +148,9 @@ section{position:relative}
 .bg-paper{background:var(--paper)}
 .bg-navy{background:var(--navy);color:#fff}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(34px,5vw,60px)}
-.sec-head .h-lg{margin:0;max-width:22ch}
+.sec-head .h-lg{margin:0;max-width:28ch}
 .sec-head.center{flex-direction:column;align-items:center;text-align:center}
-.sec-head.center .h-lg{max-width:20ch}
+.sec-head.center .h-lg{max-width:26ch}
 
 /* marquee */
 .marquee{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:20px 0;position:relative;z-index:3;transform:rotate(-1.2deg);margin:-30px -20px 0;width:calc(100% + 40px);box-shadow:0 16px 40px -20px rgba(245,91,31,.9)}
@@ -267,7 +267,7 @@ section{position:relative}
 .cta .hero-bg{background:radial-gradient(800px 420px at 85% 0,rgba(37,99,176,.3),transparent 60%),linear-gradient(135deg,var(--navy) 30%,var(--navy-2))}
 .cta .dots{left:0;top:0;clip-path:polygon(0 0,100% 0,0 100%);opacity:.5}
 .cta .dots.r{left:auto;right:0;top:auto;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
-.cta h2{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:800;max-width:18ch;margin-inline:auto}
+.cta h2{font-size:clamp(1.9rem,3.8vw,3.1rem);text-wrap:balance;font-weight:800;max-width:24ch;margin-inline:auto}
 .cta p{max-width:54ch;margin:0 auto 32px;color:rgba(255,255,255,.8);font-size:1.15rem}
 .cta .btn-row{justify-content:center}
 .cta .big-phone{display:block;font:800 clamp(2rem,6vw,4.4rem)/1 var(--f-display);margin:0 0 30px;color:#fff}
@@ -484,7 +484,7 @@ a.info-card:hover small{color:var(--sky)}
 /* ---------- Vans CTA (brand vehicles shown prominently) ---------- */
 .cta-vans{text-align:left;padding:clamp(70px,9vw,120px) 0}
 .cta-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,70px);align-items:center}
-.cta-vans h2{margin-inline:0;font-size:clamp(1.9rem,3.4vw,3rem);max-width:none}
+.cta-vans h2{margin-inline:0;font-size:clamp(1.7rem,2.5vw,2.3rem);max-width:none}
 .cta-vans p{margin-inline:0}
 .cta-vans .btn-row{justify-content:flex-start}
 .cta-vans .big-phone{font-size:clamp(2rem,3.8vw,3.2rem)}
