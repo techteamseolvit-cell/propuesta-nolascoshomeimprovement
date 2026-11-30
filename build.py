@@ -274,8 +274,8 @@ def home():
 <div class="arrows"><button class="arrow" data-for="pj" data-dir="prev" aria-label="Previous">{I["left"]}</button><button class="arrow" data-for="pj" data-dir="next" aria-label="Next">{I["arrow"]}</button><a class="btn dark sm" href="our-work.html" style="margin-left:10px">View all projects {I["arrow"]}</a></div></div></div></div>
 <div class="scroller" data-arrows="pj">{proj}</div></section>
 
-{cta("Need expert carpentry or remodeling help? We've got you covered!", "Whether you're planning a small repair or a complete renovation, call us today or request a free quote.", vans=True)}
-{reviews()}'''
+{reviews()}
+{cta("Need expert carpentry or remodeling help? We've got you covered!", "Whether you're planning a small repair or a complete renovation, call us today or request a free quote.", vans=True)}'''
     return layout("index.html", "Nolasco's Home Improvement — Quality Work Guaranteed | Lynn, MA",
                   "Fast and reliable home improvement in Lynn, MA. Painting, carpentry, kitchen & bathroom remodeling, windows & doors, decking & siding. Fully insured. Free estimates.", body, jsonld())
 
