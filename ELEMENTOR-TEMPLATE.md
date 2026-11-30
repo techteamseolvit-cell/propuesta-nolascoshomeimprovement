@@ -17,9 +17,8 @@ Para duplicar: crear la página una vez en Elementor, guardarla como *Plantilla*
 | 5 | **Proceso** `svc-process` (Container azul marino) | Heading H2, **Icon Box** ×3 (clase `val dark`, número en el icono) | 3 pasos |
 | 6 | **FAQ** `svc-faq` (ancho 900 px) | Heading H2, **Accordion** (clase `faq`) | 4 preguntas; las mismas alimentan el schema `FAQPage` |
 | 7 | **Servicios relacionados** `svc-related` | Heading H2, **Image Box** ×3 (clase `scard`) | Los 3 servicios siguientes |
-| 8 | **CTA** `cta` (Container azul con degradado) | Heading H2, Text Editor, Heading (teléfono grande), Button ×2 | Texto genérico con el nombre del servicio |
-| 9 | **Reseñas** `reviews-sec` (fondo **blanco**) | Heading, shortcode **Trustindex** (Google Reviews) | Mismo widget que el sitio actual |
-| 10 | **Footer** (fondo azul cielo `#d6e4f5` + borde naranja) | Template de footer de Theme Builder | El logo transparente se funde con este fondo |
+| 8 | **CTA** `cta` (última sección; las reseñas solo van en Home y About) (Container azul con degradado) | Heading H2, Text Editor, Heading (teléfono grande), Button ×2 | Texto genérico con el nombre del servicio |
+| 9 | **Footer** (fondo azul cielo `#d6e4f5` + borde naranja) | Template de footer de Theme Builder | El logo transparente se funde con este fondo |
 
 ## SEO por página (rellenar en Yoast/RankMath)
 - **Title**: «{Servicio} in Lynn, MA | …» (ver `title` en `services_data.py`) · **Meta description**: campo `meta`.

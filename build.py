@@ -161,7 +161,7 @@ def layout(active, title, desc, body, extra_head=""):
 <link rel="icon" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/trustindex.css">
+<link rel="stylesheet" href="assets/css/styles.css">{'<link rel="stylesheet" href="assets/css/trustindex.css">' if "ti-widget" in body else ""}
 <script>document.documentElement.classList.add('js')</script>{extra_head}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -420,7 +420,7 @@ def service_page(k):
 <div class="scard-body"><span class="scard-ic">{I[r[6]]}</span><h3>{e(r[1])}</h3><p>{e(r[2])}</p><span class="link-arrow">Learn more {I["arrow"]}</span></div></a>''' for i, r in enumerate(rel))
     related = f'''<section class="sec svc-related"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>More services</span><h2 class="h-lg" data-reveal>Other ways we can <span class="wipe">help</span></h2></div>
 <a class="link-arrow" href="services.html" data-reveal>All services {I["arrow"]}</a></div><div class="scards three">{cards}</div></div></section>'''
-    body = hero + intro + benefits + gallery + process + faq + related + cta(f"Ready to start your {name.lower()} project?", "Call us today or request a free, no-obligation estimate. We serve Lynn, MA and the surrounding area.") + reviews()
+    body = hero + intro + benefits + gallery + process + faq + related + cta(f"Ready to start your {name.lower()} project?", "Call us today or request a free, no-obligation estimate. We serve Lynn, MA and the surrounding area.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": f"{name} in Lynn, MA", "serviceType": name, "description": d["meta"], "areaServed": {"@type": "City", "name": "Lynn, MA"},
          "provider": {"@type": "HomeAndConstructionBusiness", "name": "Nolasco's Home Improvement", "telephone": "+1-" + PHONE, "email": EMAIL}},
