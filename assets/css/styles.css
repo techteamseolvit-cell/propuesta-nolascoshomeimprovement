@@ -453,7 +453,7 @@ a.info-card:hover small{color:var(--sky)}
 }
 @media (max-width:720px){
   .brand img,.site-header.scrolled .brand img{height:48px}
-  body{font-size:16px;padding-bottom:70px}
+  body{font-size:16px}
   .hero{padding:130px 0 90px}
   .duo,.mv,.row2,.feat-grid,.opts{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -620,3 +620,7 @@ a.info-card:hover small{color:var(--sky)}
   .cta-grid .vans-img{box-shadow:-8px 8px 0 var(--orange),0 30px 60px -20px rgba(0,0,0,.6);max-width:calc(100% - 8px);margin-left:8px}
   h1,h2,h3,h4,p,li,.field label{overflow-wrap:anywhere}
 }
+
+/* Mobile: the footer itself reserves room for the fixed call bar, so no white strip shows under it */
+@media (max-width:720px){.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:720px){.callbar{box-shadow:0 -4px 14px -8px rgba(5,29,62,.35)}}
