@@ -260,8 +260,8 @@ def home():
 <div><span class="eyebrow" data-reveal>Why Nolasco's</span><h2 class="h-lg" data-reveal>Need Carpentry or <span class="wipe">Remodeling</span> Help?</h2>
 <p class="lead" data-reveal>Whether you're planning a small repair, a custom carpentry project, or a complete home renovation, our team has the skills and experience to bring your vision to life. We take pride in delivering reliable, high-quality workmanship that lasts — always with attention to detail and care.</p>
 <ul class="ticks" data-reveal><li>{I["check"]} Skilled in both residential and commercial projects</li><li>{I["check"]} High-quality workmanship with attention to detail</li><li>{I["check"]} Licensed, insured, and trusted in the Lynn community</li><li>{I["check"]} Free estimates and honest pricing</li></ul>
-<div class="feat-grid" style="grid-template-columns:repeat(4,1fr);gap:10px">
-{"".join(f'<div class="feat" style="padding:18px;background:var(--paper);border-color:var(--line)" data-reveal data-d="{k}">{ic}<h4 style="font-size:.9rem">{t}</h4></div>' for k, (ic, t) in enumerate([(I["shield"], "Fully Insured"), (I["tag"], "Free Estimates"), (I["hammer"], "Custom Wooden Work"), (I["bolt"], "Latest Technology")]))}</div></div>
+<div class="feat-grid four">
+{"".join(f'<div class="feat" data-reveal data-d="{k}">{ic}<h4>{t}</h4></div>' for k, (ic, t) in enumerate([(I["shield"], "Fully Insured"), (I["tag"], "Free Estimates"), (I["hammer"], "Custom Wooden Work"), (I["bolt"], "Latest Technology")]))}</div></div>
 {quote_form("mini-quote")}</div></section>
 
 <section class="sec bg-navy grid on-dark"><div class="wrap process"><div class="sticky"><span class="eyebrow" data-reveal>Our process</span><h2 class="h-lg" data-reveal>Our Project <span class="wipe">Workflow</span></h2>
@@ -362,10 +362,10 @@ def contact():
 <div class="hours"><h4>{I["clock"].replace("<svg", '<svg style="width:22px;height:22px;display:inline;vertical-align:-4px;margin-right:8px;color:var(--orange)"')}Working Hours <span class="open-now">—</span></h4><ul>{days}<li class="off"><span>Saturday – Sunday</span><span>Closed</span></li></ul></div></div>
 {quote_form("contact-form")}</div></section>
 <section class="sec bg-navy grid on-dark roof" style="padding-bottom:90px"><div class="wrap"><div class="sec-head center"><span class="eyebrow" data-reveal>What happens next</span><h2 class="h-lg" data-reveal>From first call to <span class="wipe">finished project</span></h2></div>
-<div class="values" style="grid-template-columns:repeat(3,1fr)">
-<div class="val" data-reveal style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)">{I["chat"]}<h4 style="color:#fff">1. We listen</h4><p style="color:var(--sky)">We learn about your ideas and answer your questions.</p></div>
-<div class="val" data-reveal data-d="1" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)">{I["tag"]}<h4 style="color:#fff">2. Free estimate</h4><p style="color:var(--sky)">A clear plan with honest pricing and no obligation.</p></div>
-<div class="val" data-reveal data-d="2" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)">{I["hammer"]}<h4 style="color:#fff">3. We build</h4><p style="color:var(--sky)">Skilled crews deliver quality work, on schedule.</p></div></div></div></section>'''
+<div class="values three">
+<div class="val dark" data-reveal>{I["chat"]}<h4>1. We listen</h4><p>We learn about your ideas and answer your questions.</p></div>
+<div class="val dark" data-reveal data-d="1">{I["tag"]}<h4>2. Free estimate</h4><p>A clear plan with honest pricing and no obligation.</p></div>
+<div class="val dark" data-reveal data-d="2">{I["hammer"]}<h4>3. We build</h4><p>Skilled crews deliver quality work, on schedule.</p></div></div></div></section>'''
     return layout("contact.html", "Contact Us — Free Estimate | Nolasco's Home Improvement", "Contact Nolasco's Home Improvement in Lynn, MA for a free, no-obligation estimate. Call 617-407-2096. Mon–Fri 7am–6pm.", body, jsonld())
 
 
