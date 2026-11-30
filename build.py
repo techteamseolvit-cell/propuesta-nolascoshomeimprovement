@@ -172,7 +172,11 @@ def layout(active, title, desc, body, extra_head=""):
 </body></html>'''
 
 def phero(crumb, h1, p, bg):
-    return f'''<section class="phero on-dark{' vans' if bg == 'hero-contact' else ''}"><div class="hero-bg" style="--ph-img:url(../img/generated/{bg}.webp),url(../img/{PH_FALLBACK[bg]}.webp)"></div><div class="dots" aria-hidden="true"></div>
+    # If an AI-generated hero exists in assets/img/generated/, use it alone (dark, text-friendly left side);
+    # otherwise fall back to a real photo of the work.
+    has_gen = (ROOT / "assets" / "img" / "generated" / f"{bg}.webp").exists()
+    css = f"url(../img/generated/{bg}.webp)" if has_gen else f"url(../img/{PH_FALLBACK[bg]}.webp)"
+    return f'''<section class="phero on-dark{' gen' if has_gen else ''}"><div class="hero-bg" style="--ph-img:{css}"></div><div class="dots" aria-hidden="true"></div>
 <div class="wrap"><div class="crumbs"><a href="index.html">Home</a><span>/</span><b>{crumb}</b></div><h1 data-reveal>{h1}</h1><p data-reveal style="--d:1">{p}</p></div></section>'''
 # One photo per hero, never reused elsewhere on the same page
 PH_FALLBACK = {"hero-about": "house-exterior-prep", "hero-services": "green-historic-house", "hero-work": "van-street", "hero-contact": "vans-street"}

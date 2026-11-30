@@ -578,3 +578,16 @@ a.info-card:hover small{color:var(--sky)}
 
 .svc-grid.n2,.svc-grid.n4{grid-template-columns:repeat(2,1fr)}
 @media (max-width:720px){.svc-grid.n2,.svc-grid.n4{grid-template-columns:1fr}}
+
+/* ---------- Page heroes with generated (dark, brand-styled) images ---------- */
+.phero.gen{min-height:clamp(540px,46vw,720px);display:flex;align-items:center;padding:140px 0 90px}
+.phero.gen>.wrap{position:relative}
+.phero.gen .hero-bg{background-image:linear-gradient(90deg,rgba(5,29,62,.94) 0,rgba(5,29,62,.6) 34%,rgba(5,29,62,0) 58%),var(--ph-img);background-size:cover;background-position:right 60%}
+.phero.gen .dots{display:none}
+.phero.gen h1{font-size:clamp(2rem,3.7vw,3.3rem);max-width:19ch;line-height:1.1}
+.phero.gen p{max-width:46ch;font-size:1.05rem}
+@media (max-width:900px){
+  .phero.gen{min-height:0;padding:130px 0 70px}
+  .phero.gen .hero-bg{background-image:linear-gradient(180deg,rgba(5,29,62,.9),rgba(5,29,62,.78)),var(--ph-img);background-position:70% center}
+  .phero.gen h1,.phero.gen p{max-width:none}
+}
