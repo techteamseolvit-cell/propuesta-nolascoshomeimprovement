@@ -194,36 +194,24 @@
     const on = $('.open-now', hrs); on.textContent = isOpen ? 'Open now' : 'Closed now'; on.classList.toggle('yes', isOpen);
   }
 
-  /* ---- Quote builder (contact) ---- */
-  const qb = $('#qb');
-  if (qb) {
-    const steps = $$('.qb-step', qb), fill = $('.qb-bar i'), label = $('#qb-label'); let s = 0;
-    const qp = new URLSearchParams(location.search);
-    const prefill = (n, v) => { const el = qb.elements[n]; el && v && (el.value = v); };
-    ['name', 'phone', 'email'].forEach(k => prefill(k, qp.get(k)));
-    const svc = qp.get('service'); if (svc) { const r = $(`input[name="service"][value="${CSS.escape(svc)}"]`, qb); r && (r.checked = true); }
-    const go = n => { s = n; steps.forEach((x, k) => x.classList.toggle('on', k === n));
-      fill.style.width = ((n + 1) / 4 * 100) + '%'; label.textContent = n < 4 ? `Step ${n + 1} of 4` : 'Done'; if (n === 4) fill.style.width = '100%';
-      qb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-    const bad = (el, on) => { el.closest('.field').classList.toggle('bad', on); return !on; };
-    const valid = n => {
-      if (n === 0) { const ok = !!qb.querySelector('input[name="service"]:checked'); $('#e-service').style.display = ok ? 'none' : 'block'; return ok; }
-      if (n === 2) return bad(qb.elements.message, !qb.elements.message.value.trim());
-      if (n === 3) { const a = bad(qb.elements.name, !qb.elements.name.value.trim());
-        const b = bad(qb.elements.phone, !(qb.elements.phone.value.replace(/\D/g, '').length >= 7 || /.+@.+\..+/.test(qb.elements.email.value))); return a && b; }
-      return true; };
-    $$('[data-next]', qb).forEach(b => b.addEventListener('click', () => valid(s) && go(s + 1)));
-    $$('[data-back]', qb).forEach(b => b.addEventListener('click', () => go(s - 1)));
-    qb.addEventListener('submit', e => { e.preventDefault(); if (!valid(3)) return;
-      const f = qb.elements, v = n => (f[n].value || '').trim();
-      const body = `Service: ${qb.querySelector('input[name="service"]:checked').value}\nProperty: ${qb.querySelector('input[name="property"]:checked')?.value || '-'}\nTimeline: ${qb.querySelector('input[name="timeline"]:checked')?.value || '-'}\n\nName: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nAddress: ${v('address') || '-'}\n\n${v('message')}`;
-      const href = `mailto:nolascoshomeimprovement@gmail.com?subject=${encodeURIComponent('Free estimate request — ' + v('name'))}&body=${encodeURIComponent(body)}`;
-      $('#qb-summary').textContent = body; $('#qb-mail').href = href; go(4); setTimeout(() => (location.href = href), 600); });
-  }
-
-  /* ---- Home mini form -> contact page ---- */
-  const mini = $('#mini-quote');
-  if (mini) mini.addEventListener('submit', e => { e.preventDefault(); const q = new URLSearchParams(new FormData(mini)); location.href = 'contact.html?' + q.toString(); });
+  /* ---- Estimate form (Home + Contact): same form, opens the email app ---- */
+  const qp = new URLSearchParams(location.search);
+  $$('form.quick').forEach(f => {
+    const prefill = (n, v) => { const el = f.elements[n]; if (el && v) el.value = v; };
+    prefill('name', qp.get('name')); prefill('phone', qp.get('phone')); prefill('service', qp.get('service'));
+    const bad = (el, cond) => { el.closest('.field').classList.toggle('bad', cond); return !cond; };
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const a = bad(f.elements.name, !f.elements.name.value.trim());
+      const b = bad(f.elements.phone, f.elements.phone.value.replace(/\D/g, '').length < 7);
+      if (!(a && b)) return;
+      const v = n => f.elements[n].value.trim();
+      const body = 'Service: ' + v('service') + '\nName: ' + v('name') + '\nPhone: ' + v('phone');
+      const href = 'mailto:' + (f.querySelector('.note a, .quick-done a')?.textContent || '') + '?subject=' + encodeURIComponent('Free estimate request — ' + v('service')) + '&body=' + encodeURIComponent(body);
+      f.classList.add('sent');
+      setTimeout(() => (location.href = href), 500);
+    });
+  });
 
   onScroll();
 })();

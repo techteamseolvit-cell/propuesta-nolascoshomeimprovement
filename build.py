@@ -203,6 +203,18 @@ def reviews(dark=False):
 def jsonld():
     return f'''<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Nolasco's Home Improvement","telephone":"+1-{PHONE}","email":"{EMAIL}","areaServed":"Lynn, MA","founder":"Ronny Nolasco","openingHours":"Mo-Fr 07:00-18:00","sameAs":["{FB}"],"url":"https://nolascoshomeimprovement.com"}}</script>'''
 
+
+def quote_form(fid):
+    """The one estimate form used on Home and Contact (Elementor: Form widget with Name, Phone, Select + Button)."""
+    opts = "".join(f'<option>{e(sv[1])}</option>' for sv in SERVICES)
+    return f'''<form class="quick" id="{fid}" data-reveal="right" novalidate aria-label="Free estimate request"><h3>Request a Free Estimate</h3><p>Fill out the form to get started.</p>
+<div class="field"><label for="{fid}-n">Your name</label><input id="{fid}-n" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+<div class="field"><label for="{fid}-p">Phone</label><input id="{fid}-p" name="phone" type="tel" autocomplete="tel" required><span class="err">Please enter a valid phone number.</span></div>
+<div class="field"><label for="{fid}-s">Service</label><select id="{fid}-s" name="service">{opts}</select></div>
+<button class="btn" type="submit">Request Free Quote {I["arrow"]}</button>
+<p class="note">Demo form: it opens your email app addressed to {EMAIL}. In production it connects to a form service.</p>
+<div class="quick-done"><div class="big-ic">{I["check"]}</div><h3>Thank you!</h3><p>Your request is ready. If your email app didn't open, write to <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="{PHONE_HREF}">{PHONE}</a>.</p></div></form>'''
+
 # ---------------------------------------------------------------- HOME
 def home():
     words = lambda t, off: "".join(f'<span class="w"><span style="--i:{off + k}">{w}</span></span> ' for k, w in enumerate(t.split()))
@@ -231,14 +243,14 @@ def home():
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{mq}</div></div>
 
 <section class="sec"><div class="wrap welcome">
-<div class="portrait" data-reveal="left"><div class="plate"><img src="assets/img/ronny-nolasco.webp" alt="Ronny Nolasco, founder" loading="lazy"></div>
-<div class="tag"><b>Ronny Nolasco</b>Founder · Lynn, MA</div><div class="seal"><img src="assets/img/award.png" alt="" loading="lazy"></div></div>
+<div class="company-photo" data-reveal="left"><figure class="svc-photo"><img src="assets/img/crew-interior-prep.webp" alt="The Nolasco's Home Improvement crew preparing an interior for painting" loading="lazy"></figure><div class="seal"><img src="assets/img/award.png" alt="" loading="lazy"></div></div>
 <div><span class="eyebrow" data-reveal>Welcome</span><h2 class="h-lg" data-reveal>Welcome to Nolasco's <span class="wipe">Home Improvement!</span></h2>
 <p class="lead" data-reveal>We take pride in delivering top-quality renovations, remodeling, and carpentry services. Whether it's upgrading your home or enhancing your business space, our team brings skill, dedication, and attention to detail to every project.</p>
 <div class="duo"><div class="card" data-reveal style="--d:1"><h3>{I["home"]} Home Renovation</h3><p>From fresh painting to complete remodels, we transform your living space into something modern, beautiful, and functional.</p></div>
 <div class="card" data-reveal style="--d:2"><h3>{I["hammer"]} Commercial Carpentry</h3><p>Professional carpentry services for offices, retail, and commercial spaces — combining durability with great design.</p></div></div>
 <div class="stats"><div class="stat"><b><span data-count="15">0</span><em>+</em></b><span>Years of experience</span></div><div class="stat"><b data-count="8">0</b><span>Specialty services</span></div>
-<div class="stat"><b><span data-count="5">0</span><em>★</em></b><span>Google reviews</span></div><div class="stat"><b><span data-count="100">0</span><em>%</em></b><span>Licensed &amp; insured</span></div></div></div></div></section>
+<div class="stat"><b><span data-count="5">0</span><em>★</em></b><span>Google reviews</span></div><div class="stat"><b><span data-count="100">0</span><em>%</em></b><span>Licensed &amp; insured</span></div></div>
+<div class="btn-row" data-reveal><a class="btn" href="about.html">About Us {I["arrow"]}</a><a class="btn dark" href="our-work.html">See our work</a></div></div></div></section>
 
 <section class="sec bg-navy grid roof on-dark"><div class="wrap"><div class="sec-head"><div><span class="eyebrow" data-reveal>One team · every service</span><h2 class="h-lg" data-reveal>Your Trusted Partner for All <span class="wipe">Home Improvement</span> Needs</h2></div>
 <p class="lead" style="max-width:50ch" data-reveal>From refreshing your home's interior with a new paint color to executing a complete kitchen remodel, our skilled team handles every project with the same commitment to quality, clarity, and craftsmanship. As your single-source solution, we make enhancing your Lynn home seamless, reliable, and rewarding.</p></div>
@@ -250,11 +262,7 @@ def home():
 <ul class="ticks" data-reveal><li>{I["check"]} Skilled in both residential and commercial projects</li><li>{I["check"]} High-quality workmanship with attention to detail</li><li>{I["check"]} Licensed, insured, and trusted in the Lynn community</li><li>{I["check"]} Free estimates and honest pricing</li></ul>
 <div class="feat-grid" style="grid-template-columns:repeat(4,1fr);gap:10px">
 {"".join(f'<div class="feat" style="padding:18px;background:var(--paper);border-color:var(--line)" data-reveal data-d="{k}">{ic}<h4 style="font-size:.9rem">{t}</h4></div>' for k, (ic, t) in enumerate([(I["shield"], "Fully Insured"), (I["tag"], "Free Estimates"), (I["hammer"], "Custom Wooden Work"), (I["bolt"], "Latest Technology")]))}</div></div>
-<form class="quick" id="mini-quote" data-reveal="right"><h3>Request a Free Estimate</h3><p>Fill out the form to get started.</p>
-<div class="field"><label for="m-n">Your name</label><input id="m-n" name="name" autocomplete="name" required></div>
-<div class="field"><label for="m-p">Phone</label><input id="m-p" name="phone" type="tel" autocomplete="tel" required></div>
-<div class="field"><label for="m-s">Service</label><select id="m-s" name="service">{opts}</select></div>
-<button class="btn" type="submit">Request Free Quote {I["arrow"]}</button></form></div></section>
+{quote_form("mini-quote")}</div></section>
 
 <section class="sec bg-navy grid on-dark"><div class="wrap process"><div class="sticky"><span class="eyebrow" data-reveal>Our process</span><h2 class="h-lg" data-reveal>Our Project <span class="wipe">Workflow</span></h2>
 <p class="lead" data-reveal>From the initial consultation to the final walkthrough, Nolasco's Home Improvement follows a clear, structured process designed to ensure quality, transparency, and your complete satisfaction. A well-managed project is the key to a stress-free renovation experience.</p>
@@ -280,8 +288,8 @@ def about():
     v = "".join(f'<div class="val" data-reveal data-d="{k}">{I[ic]}<h4>{t}</h4><p>{d}</p></div>' for k, (ic, t, d) in enumerate(vals))
     body = phero("About Us", 'The Nolasco\'s Home Improvement Story with <span class="accent">15 Years</span> of Experience', "A Lynn-based company built on hard work, integrity, and exceptional craftsmanship.", "hero-about") + f'''
 <section class="sec"><div class="wrap split">
-<div class="photo-stack" data-reveal="left"><div class="dots" aria-hidden="true"></div>
-<img class="a" src="assets/img/crew-interior-prep.webp" alt="Our crew preparing an interior" loading="lazy"><img class="b" src="assets/img/yellow-building-scaffold.webp" alt="Our crew working on a large building exterior" loading="lazy"></div>
+<div class="portrait" data-reveal="left"><div class="plate"><img src="assets/img/ronny-nolasco.webp" alt="Ronny Nolasco, founder of Nolasco's Home Improvement" loading="lazy"></div>
+<div class="tag"><b>Ronny Nolasco</b>Founder · Lynn, MA</div><div class="seal"><img src="assets/img/award.png" alt="" loading="lazy"></div></div>
 <div><span class="eyebrow" data-reveal>Our story</span><h2 class="h-lg" data-reveal>Hard work, integrity and <span class="wipe">craftsmanship</span></h2>
 <p class="lead" data-reveal>Founded by Ronny Nolasco, Nolasco's Home Improvement is a Lynn-based company built on a foundation of hard work, integrity, and exceptional craftsmanship. With years of experience in the trade, we understand the importance of trust and reliability when inviting someone into your home.</p>
 <p data-reveal>We are not just contractors — we are your neighbors. We are committed to improving our community, one project at a time. Our focus is on clear communication, transparent pricing, and delivering results that exceed expectations.</p>
@@ -352,26 +360,7 @@ def contact():
 <a class="info-card" href="{GMAPS}" target="_blank" rel="noopener"><span class="ic">{I["pin"]}</span><div><small>Serving</small><b>Lynn, MA &amp; surrounding area</b></div></a>
 <a class="info-card" href="{FB}" target="_blank" rel="noopener"><span class="ic">{I["fb"]}</span><div><small>Follow us</small><b>Facebook</b></div></a>
 <div class="hours"><h4>{I["clock"].replace("<svg", '<svg style="width:22px;height:22px;display:inline;vertical-align:-4px;margin-right:8px;color:var(--orange)"')}Working Hours <span class="open-now">—</span></h4><ul>{days}<li class="off"><span>Saturday – Sunday</span><span>Closed</span></li></ul></div></div>
-<form class="qb" id="qb" novalidate data-reveal="right" aria-label="Free estimate request">
-<div class="qb-top"><h2>Request your free estimate</h2><b id="qb-label" style="font:600 13px var(--f-display);color:var(--orange);white-space:nowrap">Step 1 of 4</b></div>
-<div class="qb-bar" aria-hidden="true"><i></i></div>
-<div class="qb-step on"><h3>What do you need help with?</h3><p>Choose the service that fits best.</p><div class="opts">{svc_opts}</div><p class="err" id="e-service" style="display:none;color:#c0262d;font-size:13px;margin-top:10px">Please choose a service to continue.</p>
-<div class="qb-nav"><span></span><button type="button" class="btn" data-next>Next {I["arrow"]}</button></div></div>
-<div class="qb-step"><h3>Tell us about the property</h3><p>Is it a home or a business, and when would you like to start?</p><div class="opts">{prop}</div><div class="opts">{tl}</div>
-<div class="qb-nav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn" data-next>Next {I["arrow"]}</button></div></div>
-<div class="qb-step"><h3>Describe your project</h3><p>The more detail, the better we can prepare your estimate.</p>
-<div class="field"><label for="q-m">Message *</label><textarea id="q-m" name="message" placeholder="What would you like done?"></textarea><span class="err">Please tell us a little about your project.</span></div>
-<div class="field"><label for="q-a">Address</label><input id="q-a" name="address" autocomplete="street-address" placeholder="Street, city"></div>
-<div class="qb-nav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn" data-next>Next {I["arrow"]}</button></div></div>
-<div class="qb-step"><h3>How can we reach you?</h3><p>Fields marked with * are required. Phone or email is needed.</p>
-<div class="field"><label for="q-n">Your full name *</label><input id="q-n" name="name" autocomplete="name"><span class="err">Please enter your name.</span></div>
-<div class="row2"><div class="field"><label for="q-p">Your phone</label><input id="q-p" name="phone" type="tel" autocomplete="tel"><span class="err">Add a phone number or a valid email.</span></div><div class="field"><label for="q-e">Email address</label><input id="q-e" name="email" type="email" autocomplete="email"></div></div>
-<div class="qb-nav"><button type="button" class="back" data-back>← Back</button><button type="submit" class="btn">Send request {I["arrow"]}</button></div>
-<p class="note">Demo form: the request opens your email app addressed to {EMAIL}. In production it can be connected to a form service.</p></div>
-<div class="qb-step"><div class="qb-done"><div class="big-ic">{I["check"]}</div><h3>Thank you! Your request is ready.</h3><p>If your email app didn't open, use the button below. We'll get back to you as soon as possible.</p>
-<div class="summary"><b>Summary</b><pre id="qb-summary" style="white-space:pre-wrap;font:inherit;margin:8px 0 0"></pre></div>
-<div class="btn-row" style="justify-content:center"><a class="btn" id="qb-mail" href="mailto:{EMAIL}">Open email {I["mail"]}</a><a class="btn dark" href="{PHONE_HREF}">{I["phone"]} Call {PHONE}</a></div></div></div>
-</form></div></section>
+{quote_form("contact-form")}</div></section>
 <section class="sec bg-navy grid on-dark roof" style="padding-bottom:90px"><div class="wrap"><div class="sec-head center"><span class="eyebrow" data-reveal>What happens next</span><h2 class="h-lg" data-reveal>From first call to <span class="wipe">finished project</span></h2></div>
 <div class="values" style="grid-template-columns:repeat(3,1fr)">
 <div class="val" data-reveal style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)">{I["chat"]}<h4 style="color:#fff">1. We listen</h4><p style="color:var(--sky)">We learn about your ideas and answer your questions.</p></div>

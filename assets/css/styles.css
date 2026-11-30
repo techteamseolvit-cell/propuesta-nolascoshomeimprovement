@@ -168,8 +168,8 @@ section{position:relative}
 .portrait img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:104%;width:auto;max-width:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
 .portrait .tag{position:absolute;left:-16px;bottom:24px;background:var(--orange);color:#fff;padding:16px 22px;border-radius:16px;font:600 14px/1.3 var(--f-display);box-shadow:var(--shadow)}
 .portrait .tag b{display:block;font-size:19px}
-.portrait .seal{position:absolute;right:-14px;top:-14px;width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);animation:spin 18s linear infinite}
-.portrait .seal img{position:static;transform:none;height:46px;filter:none}
+.portrait .seal,.company-photo .seal{position:absolute;right:-14px;top:-14px;width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);animation:spin 18s linear infinite}
+.portrait .seal img,.company-photo .seal img{position:static;transform:none;height:46px;filter:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}
 .duo .card{padding:24px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);transition:.4s var(--ease)}
@@ -591,3 +591,19 @@ a.info-card:hover small{color:var(--sky)}
   .phero.gen .hero-bg{background-image:linear-gradient(180deg,rgba(5,29,62,.9),rgba(5,29,62,.78)),var(--ph-img);background-position:70% center}
   .phero.gen h1,.phero.gen p{max-width:none}
 }
+
+/* ---------- Home company photo + shared estimate form ---------- */
+.company-photo{position:relative;max-width:520px}
+.company-photo .svc-photo{aspect-ratio:1/1.1;box-shadow:-14px 14px 0 var(--orange),var(--shadow)}
+.company-photo .seal{right:-14px;top:-14px;z-index:2}
+.quick .note{font-size:12.5px}
+.quick-done{text-align:center;padding:18px 0}
+.quick-done{display:none}
+.quick.sent>*{display:none}
+.quick.sent>.quick-done{display:block}
+.quick-done .big-ic{width:76px;height:76px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.quick-done .big-ic svg{width:38px;height:38px}
+.quick-done a{color:var(--orange);font-weight:600}
+.contact-grid .quick{align-self:start}
+
+.welcome .btn-row{margin-top:34px}
